@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayesha & Suboor | 19.12.26</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#09221A',
+                        emeraldRich: '#0E3327',
+                        emeraldVelvet: '#061712',
+                        champagne: '#FAF6EE',
+                        champagneDark: '#EFE7D6',
+                        goldAntique: '#C5A059',
+                        goldLight: '#E5C98B',
+                        goldMuted: '#9A7B3E',
+                        charcoalSoft: '#2C2A29'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'shimmer': 'shimmer 3s infinite linear',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(24px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom animations & luxury aesthetic touches */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-8px); }
+            30%, 60%, 90% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Subtle botanical & grain background textures */
+        .velvet-texture {
+            background-color: #061712;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.14) 0%, transparent 60%),
+                radial-gradient(circle at 85% 90%, rgba(14, 51, 39, 0.8) 0%, transparent 50%),
+                radial-gradient(circle at 15% 85%, rgba(14, 51, 39, 0.7) 0%, transparent 50%);
+        }
+
+        .champagne-texture {
+            background-color: #FAF6EE;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(197, 160, 89, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(9, 34, 26, 0.04) 0px, transparent 50%);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #E5C98B 0%, #C5A059 50%, #9A7B3E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border-glow {
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.15);
+        }
+
+        /* Custom PIN Input focus ring */
+        .pin-box:focus {
+            outline: none;
+            border-color: #E5C98B;
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Lock body scroll while gate is active */
+        body.locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Gate unlock curtain transition */
+        #vip-gate {
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1s;
+        }
+        #vip-gate.unlocked {
+            opacity: 0;
+            transform: scale(1.06);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Main content reveal */
+        #main-invitation {
+            transition: opacity 1.1s ease-out 0.2s;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6EE;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 9999px;
+        }
+
+        /* Safeguard: Hide injected third-party hosting badges (e.g., Netlify) */
+        a[href*="netlify.com"],
+        a[href*="netlify.app"],
+        div[class*="netlify" i],
+        div[id*="netlify" i],
+        iframe[src*="netlify"],
+        [data-netlify-badge] {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+    </style>
+</head>
+<body class="locked bg-champagne text-charcoalSoft font-sans antialiased selection:bg-goldAntique selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- VIP ACCESS CODE GATE OVERLAY (Code: 2630)                             -->
+    <!-- ===================================================================== -->
+    <div id="vip-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center velvet-texture px-4 py-8 overflow-y-auto">
+        <!-- Decorative Corner Botanical Filigree SVGs -->
+        <svg class="fixed top-4 left-4 w-20 h-20 sm:w-28 sm:h-28 text-goldAntique/30 pointer-events-none" viewBox="0 0 100 100" fill="none">
+            <path d="M2 98V20C2 10.0589 10.0589 2 20 2H98" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M10 90V24C10 16.268 16.268 10 24 10H90" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 3"/>
+            <circle cx="20" cy="20" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="fixed top-4 right-4 w-20 h-20 sm:w-28 sm:h-28 text-goldAntique/30 pointer-events-none rotate-90" viewBox="0 0 100 100" fill="none">
+            <path d="M2 98V20C2 10.0589 10.0589 2 20 2H98" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M10 90V24C10 16.268 16.268 10 24 10H90" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 3"/>
+            <circle cx="20" cy="20" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="fixed bottom-4 left-4 w-20 h-20 sm:w-28 sm:h-28 text-goldAntique/30 pointer-events-none -rotate-90" viewBox="0 0 100 100" fill="none">
+            <path d="M2 98V20C2 10.0589 10.0589 2 20 2H98" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M10 90V24C10 16.268 16.268 10 24 10H90" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 3"/>
+            <circle cx="20" cy="20" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="fixed bottom-4 right-4 w-20 h-20 sm:w-28 sm:h-28 text-goldAntique/30 pointer-events-none rotate-180" viewBox="0 0 100 100" fill="none">
+            <path d="M2 98V20C2 10.0589 10.0589 2 20 2H98" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M10 90V24C10 16.268 16.268 10 24 10H90" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 3"/>
+            <circle cx="20" cy="20" r="3" fill="currentColor"/>
+        </svg>
+
+        <!-- Main VIP Gate Card -->
+        <div id="gate-card" class="relative w-full max-w-md rounded-t-[140px] rounded-b-3xl border border-goldAntique/40 bg-emeraldDeep/85 backdrop-blur-md p-8 sm:p-11 text-center gold-border-glow transition-all duration-300">
+            <!-- Inner delicate gold arch border -->
+            <div class="pointer-events-none absolute inset-2.5 rounded-t-[132px] rounded-b-2xl border border-goldAntique/20"></div>
+
+            <!-- Royal Crest / Monogram -->
+            <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-goldAntique/50 bg-emeraldVelvet/80 shadow-inner">
+                <span class="font-serif text-2xl tracking-widest gold-gradient-text font-semibold">A&amp;S</span>
+            </div>
+
+            <p class="text-[11px] uppercase tracking-[0.32em] text-goldLight/80 mb-2">Private Invitation</p>
+            <h1 class="font-serif text-3xl sm:text-4xl text-champagne font-medium tracking-wide mb-2">
+                Ayesha &amp; Suboor
+            </h1>
+            <p class="font-serif italic text-lg text-goldLight/90 mb-6">
+                19 . 12 . 2026
+            </p>
+
+            <!-- Divider Ornament -->
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-goldAntique/60"></span>
+                <svg class="w-4 h-4 text-goldAntique" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                </svg>
+                <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-goldAntique/60"></span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-champagne/80 leading-relaxed mb-6 max-w-xs mx-auto">
+                Please enter your personal 4-digit guest access code to unlock the wedding suite.
+            </p>
+
+            <!-- 4-Digit PIN Input Form -->
+            <form id="access-form" class="space-y-5" autocomplete="off">
+                <div id="pin-container" class="flex justify-center gap-3 sm:gap-4">
+                    <input type="tel" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 1"
+                        class="pin-box w-12 h-14 sm:w-14 sm:h-16 rounded-xl border border-goldAntique/40 bg-emeraldVelvet/90 text-center font-serif text-2xl sm:text-3xl text-goldLight transition-all duration-200" required>
+                    <input type="tel" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 2"
+                        class="pin-box w-12 h-14 sm:w-14 sm:h-16 rounded-xl border border-goldAntique/40 bg-emeraldVelvet/90 text-center font-serif text-2xl sm:text-3xl text-goldLight transition-all duration-200" required>
+                    <input type="tel" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 3"
+                        class="pin-box w-12 h-14 sm:w-14 sm:h-16 rounded-xl border border-goldAntique/40 bg-emeraldVelvet/90 text-center font-serif text-2xl sm:text-3xl text-goldLight transition-all duration-200" required>
+                    <input type="tel" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 4"
+                        class="pin-box w-12 h-14 sm:w-14 sm:h-16 rounded-xl border border-goldAntique/40 bg-emeraldVelvet/90 text-center font-serif text-2xl sm:text-3xl text-goldLight transition-all duration-200" required>
+                </div>
+
+                <!-- Feedback Message Area -->
+                <div id="gate-feedback" class="min-h-[22px] text-xs font-medium tracking-wide transition-all duration-200"></div>
+
+                <button type="submit" id="unlock-btn"
+                    class="w-full rounded-xl bg-gradient-to-r from-goldMuted via-goldAntique to-goldLight px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-emeraldVelvet shadow-lg shadow-black/30 hover:brightness-110 active:scale-[0.99] transition-all duration-200">
+                    Unlock Invitation
+                </button>
+            </form>
+
+            <!-- Subtle Wax Seal Note -->
+            <p class="mt-6 text-[11px] text-champagne/45 tracking-wider">
+                With love &amp; blessings from our families
+            </p>
+        </div>
+    </div>
+
+
+    <!-- ===================================================================== -->
+    <!-- MAIN WEDDING INVITATION EXPERIENCE (Revealed after 2630)              -->
+    <!-- ===================================================================== -->
+    <div id="main-invitation" class="opacity-0">
+
+        <!-- Sticky Top Glass Navigation Bar -->
+        <header class="sticky top-0 z-30 border-b border-goldAntique/20 bg-champagne/85 backdrop-blur-md">
+            <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+                <a href="#top" class="font-serif text-xl sm:text-2xl font-semibold tracking-widest text-emeraldDeep">
+                    A <span class="text-goldAntique">&amp;</span> S
+                </a>
+                <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-emeraldDeep/80 font-medium">
+                    <a href="#welcome" class="hover:text-goldAntique transition-colors">Our Story</a>
+                    <a href="#events" class="hover:text-goldAntique transition-colors">Celebrations</a>
+                    <a href="#rsvp" class="hover:text-goldAntique transition-colors">RSVP</a>
+                    <a href="#wishes" class="hover:text-goldAntique transition-colors">Blessings</a>
+                </nav>
+                <a href="#rsvp" class="rounded-full border border-goldAntique bg-emeraldDeep px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-goldLight hover:bg-emeraldRich transition-colors">
+                    RSVP Now
+                </a>
+            </div>
+        </header>
+
+        <!-- 1. HERO SECTION -->
+        <section id="top" class="relative overflow-hidden velvet-texture text-champagne pt-12 pb-20 sm:pt-20 sm:pb-28 px-4">
+            <!-- Ambient Radial Gold Glow -->
+            <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] sm:w-[720px] sm:h-[720px] rounded-full bg-goldAntique/10 blur-3xl"></div>
+
+            <!-- Main Decorative Arch Container -->
+            <div class="relative mx-auto max-w-3xl rounded-t-[200px] sm:rounded-t-[280px] rounded-b-3xl border border-goldAntique/40 bg-emeraldDeep/60 backdrop-blur-sm px-6 pt-16 pb-14 sm:px-14 sm:pt-24 sm:pb-20 text-center gold-border-glow">
+                <!-- Inner Arch Line -->
+                <div class="pointer-events-none absolute inset-3 sm:inset-4 rounded-t-[190px] sm:rounded-t-[270px] rounded-b-2xl border border-goldAntique/20"></div>
+
+                <!-- Botanical Floral Crest SVG -->
+                <div class="mx-auto mb-6 flex justify-center text-goldAntique animate-float-slow">
+                    <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 80 80" fill="none">
+                        <path d="M40 10C40 26 28 36 14 36C28 36 40 46 40 62C40 46 52 36 66 36C52 36 40 26 40 10Z" stroke="currentColor" stroke-width="1.2"/>
+                        <circle cx="40" cy="36" r="4" fill="currentColor"/>
+                        <path d="M24 20C30 26 34 30 40 36M56 20C50 26 46 30 40 36M24 52C30 46 34 42 40 36M56 52C50 46 46 42 40 36" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/>
+                        <circle cx="40" cy="6" r="1.5" fill="currentColor"/>
+                        <circle cx="40" cy="66" r="1.5" fill="currentColor"/>
+                    </svg>
+                </div>
+
+                <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-goldLight/90 mb-4 font-medium">
+                    Bismillahir Rahmanir Rahim
+                </p>
+
+                <p class="font-serif italic text-lg sm:text-xl text-champagne/85 max-w-md mx-auto mb-6">
+                    Together with their beloved families,
+                </p>
+
+                <!-- Couple Names -->
+                <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-medium tracking-tight gold-gradient-text leading-none mb-3">
+                    Ayesha
+                </h1>
+                <div class="my-2 flex items-center justify-center gap-4">
+                    <span class="h-[1px] w-10 sm:w-16 bg-goldAntique/50"></span>
+                    <span class="font-serif italic text-2xl sm:text-3xl text-goldLight">&amp;</span>
+                    <span class="h-[1px] w-10 sm:w-16 bg-goldAntique/50"></span>
+                </div>
+                <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-medium tracking-tight gold-gradient-text leading-none mb-8">
+                    Suboor
+                </h1>
+
+                <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-champagne/80 mb-8">
+                    Invite you to celebrate their wedding
+                </p>
+
+                <!-- Prominent Date Display -->
+                <div class="inline-block rounded-2xl border border-goldAntique/40 bg-emeraldVelvet/70 px-7 py-4 sm:px-10 sm:py-5 mb-10">
+                    <p class="text-[11px] uppercase tracking-[0.3em] text-goldLight mb-1">Saturday</p>
+                    <p class="font-serif text-3xl sm:text-4xl font-semibold tracking-[0.22em] text-champagne">
+                        19 . 12 . 2026
+                    </p>
+                    <p class="text-xs tracking-[0.2em] text-champagne/70 mt-1">December Nineteenth, Two Thousand Twenty-Six</p>
+                </div>
+
+                <!-- Live Countdown Timer -->
+                <div class="max-w-lg mx-auto">
+                    <p class="text-[11px] uppercase tracking-[0.28em] text-goldLight/80 mb-4">Counting Down to Forever</p>
+                    <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4">
+                        <div class="rounded-2xl border border-goldAntique/30 bg-emeraldVelvet/60 p-3 sm:p-4">
+                            <span id="cd-days" class="block font-serif text-2xl sm:text-4xl font-semibold text-goldLight">00</span>
+                            <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/65">Days</span>
+                        </div>
+                        <div class="rounded-2xl border border-goldAntique/30 bg-emeraldVelvet/60 p-3 sm:p-4">
+                            <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl font-semibold text-goldLight">00</span>
+                            <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/65">Hours</span>
+                        </div>
+                        <div class="rounded-2xl border border-goldAntique/30 bg-emeraldVelvet/60 p-3 sm:p-4">
+                            <span id="cd-minutes" class="block font-serif text-2xl sm:text-4xl font-semibold text-goldLight">00</span>
+                            <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/65">Minutes</span>
+                        </div>
+                        <div class="rounded-2xl border border-goldAntique/30 bg-emeraldVelvet/60 p-3 sm:p-4">
+                            <span id="cd-seconds" class="block font-serif text-2xl sm:text-4xl font-semibold text-goldLight">00</span>
+                            <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/65">Seconds</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. OUR STORY / WELCOME NOTE -->
+        <section id="welcome" class="champagne-texture py-20 sm:py-28 px-4 border-b border-goldAntique/20">
+            <div class="mx-auto max-w-3xl text-center">
+                <p class="text-xs uppercase tracking-[0.3em] text-goldMuted font-semibold mb-3">A Union Written in the Stars</p>
+                <h2 class="font-serif text-3xl sm:text-5xl text-emeraldDeep font-medium mb-6">
+                    Two Hearts, One Journey
+                </h2>
+
+                <!-- Ornamental Divider -->
+                <div class="flex items-center justify-center gap-3 mb-8">
+                    <span class="h-[1px] w-16 bg-goldAntique/50"></span>
+                    <span class="h-2 w-2 rotate-45 border border-goldAntique bg-goldAntique/30"></span>
+                    <span class="h-[1px] w-16 bg-goldAntique/50"></span>
+                </div>
+
+                <blockquote class="font-serif italic text-2xl sm:text-3xl text-emeraldRich leading-relaxed mb-8">
+                    &ldquo;And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts.&rdquo;
+                    <footer class="mt-3 not-italic font-sans text-xs uppercase tracking-[0.25em] text-goldMuted">
+                        — Surah Ar-Rum (30:21)
+                    </footer>
+                </blockquote>
+
+                <p class="text-sm sm:text-base text-charcoalSoft/80 leading-relaxed max-w-2xl mx-auto mb-6">
+                    With hearts full of gratitude and joy, we invite our dearest family and friends to witness and bless the beginning of our lifelong chapter together. Your presence, prayers, and warmth are the greatest gifts we could ask for as we unite in marriage on Saturday, December 19, 2026.
+                </p>
+
+                <div class="pt-4">
+                    <p class="font-serif italic text-2xl text-emeraldDeep">With warmest love,</p>
+                    <p class="font-serif text-xl font-semibold text-goldMuted mt-1">Ayesha &amp; Suboor</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. WEDDING EVENTS TIMELINE -->
+        <section id="events" class="bg-champagneDark/50 py-20 sm:py-28 px-4 border-b border-goldAntique/20">
+            <div class="mx-auto max-w-5xl">
+                <div class="text-center mb-14">
+                    <p class="text-xs uppercase tracking-[0.3em] text-goldMuted font-semibold mb-3">Saturday, 19 December 2026</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-emeraldDeep font-medium mb-4">
+                        Wedding Celebrations
+                    </h2>
+                    <p class="text-sm text-charcoalSoft/75 max-w-lg mx-auto">
+                        Join us for an unforgettable day of sacred vows, celebration, and royal hospitality.
+                    </p>
+                </div>
+
+                <!-- Event Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <!-- Event 1: Nikah Ceremony -->
+                    <div class="group relative rounded-3xl border border-goldAntique/35 bg-champagne p-8 sm:p-10 shadow-sm hover:shadow-xl hover:border-goldAntique transition-all duration-300">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="inline-flex items-center gap-2 rounded-full bg-emeraldDeep/10 px-3.5 py-1 text-xs font-medium text-emeraldDeep">
+                                <span class="h-1.5 w-1.5 rounded-full bg-goldAntique"></span>
+                                Afternoon Ceremony
+                            </span>
+                            <!-- Mosque / Arch Icon -->
+                            <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emeraldDeep text-goldLight">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-3.5 3-6 6.5-6 10v8h12v-8c0-3.5-2.5-7-6-10z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 21v-5a3 3 0 016 0v5"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <h3 class="font-serif text-3xl text-emeraldDeep font-semibold mb-2">The Sacred Nikah</h3>
+                        <p class="text-xs uppercase tracking-[0.2em] text-goldMuted font-medium mb-6">
+                            Saturday, Dec 19, 2026 &bull; 12:30 PM
+                        </p>
+
+                        <div class="space-y-4 text-sm text-charcoalSoft/85 border-t border-goldAntique/20 pt-6">
+                            <div class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-goldAntique shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                                </svg>
+                                <div>
+                                    <p class="font-semibold text-emeraldDeep">The Royal Pavilion &amp; Gardens</p>
+                                    <p class="text-xs text-charcoalSoft/70 mt-0.5">Grand Heritage Estate, Hall A (Venue details shared upon RSVP)</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-goldAntique shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                                </svg>
+                                <div>
+                                    <p class="font-semibold text-emeraldDeep">Attire: Pastel &amp; Ivory Traditional</p>
+                                    <p class="text-xs text-charcoalSoft/70 mt-0.5">Elegant festive wear in soft ivory, sage, or champagne tones</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event 2: Grand Wedding Banquet -->
+                    <div class="group relative rounded-3xl border border-goldAntique/35 bg-champagne p-8 sm:p-10 shadow-sm hover:shadow-xl hover:border-goldAntique transition-all duration-300">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="inline-flex items-center gap-2 rounded-full bg-emeraldDeep/10 px-3.5 py-1 text-xs font-medium text-emeraldDeep">
+                                <span class="h-1.5 w-1.5 rounded-full bg-goldAntique"></span>
+                                Evening Reception
+                            </span>
+                            <!-- Chandelier / Celebration Icon -->
+                            <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emeraldDeep text-goldLight">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 0a6 6 0 016 6v1H6v-1a6 6 0 016-6zm-8 7h16M7 13v2m5-2v3m5-3v2"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <h3 class="font-serif text-3xl text-emeraldDeep font-semibold mb-2">Grand Wedding Banquet</h3>
+                        <p class="text-xs uppercase tracking-[0.2em] text-goldMuted font-medium mb-6">
+                            Saturday, Dec 19, 2026 &bull; 7:30 PM
+                        </p>
+
+                        <div class="space-y-4 text-sm text-charcoalSoft/85 border-t border-goldAntique/20 pt-6">
+                            <div class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-goldAntique shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                                </svg>
+                                <div>
+                                    <p class="font-semibold text-emeraldDeep">The Emerald Crystal Ballroom</p>
+                                    <p class="text-xs text-charcoalSoft/70 mt-0.5">Grand Heritage Estate, Main Ballroom (Valet parking available)</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-goldAntique shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                                </svg>
+                                <div>
+                                    <p class="font-semibold text-emeraldDeep">Attire: Royal Formal &amp; Festive</p>
+                                    <p class="text-xs text-charcoalSoft/70 mt-0.5">Black tie, sherwanis, lehengas, or evening couture in emerald, gold &amp; jewel tones</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add to Calendar (.ics) Action Button -->
+                <div class="text-center">
+                    <button id="download-ics-btn" type="button"
+                        class="inline-flex items-center gap-3 rounded-full border border-emeraldDeep bg-emeraldDeep px-8 py-4 text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-goldLight shadow-md hover:bg-emeraldRich active:scale-[0.99] transition-all">
+                        <svg class="w-4 h-4 text-goldAntique" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                        </svg>
+                        Save the Date to Calendar (.ics)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. INTERACTIVE RSVP & BLESSINGS WALL -->
+        <section id="rsvp" class="champagne-texture py-20 sm:py-28 px-4">
+            <div class="mx-auto max-w-5xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                    <!-- Left Column: RSVP Form -->
+                    <div class="lg:col-span-6 rounded-3xl border border-goldAntique/40 bg-white/80 backdrop-blur-sm p-7 sm:p-10 shadow-sm">
+                        <p class="text-xs uppercase tracking-[0.28em] text-goldMuted font-semibold mb-2">Kindly Respond</p>
+                        <h2 class="font-serif text-3xl sm:text-4xl text-emeraldDeep font-medium mb-3">
+                            RSVP &amp; Leave a Blessing
+                        </h2>
+                        <p class="text-xs sm:text-sm text-charcoalSoft/75 mb-7">
+                            Please confirm your presence by November 30, 2026 so we may prepare to welcome you warmly.
+                        </p>
+
+                        <form id="rsvp-form" class="space-y-5">
+                            <!-- Full Name -->
+                            <div>
+                                <label for="guest-name" class="block text-xs uppercase tracking-wider text-emeraldDeep font-semibold mb-2">
+                                    Full Name *
+                                </label>
+                                <input type="text" id="guest-name" required placeholder="e.g., Zayd &amp; Mariam Khan"
+                                    class="w-full rounded-xl border border-goldAntique/40 bg-champagne/60 px-4 py-3 text-sm text-charcoalSoft placeholder:text-charcoalSoft/40 focus:border-emeraldDeep focus:outline-none focus:ring-2 focus:ring-goldAntique/30 transition">
+                            </div>
+
+                            <!-- Attendance Selection -->
+                            <div>
+                                <span class="block text-xs uppercase tracking-wider text-emeraldDeep font-semibold mb-2">
+                                    Will you join us? *
+                                </span>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="attendance" value="accept" class="peer sr-only" checked>
+                                        <div class="rounded-xl border border-goldAntique/40 bg-champagne/50 px-4 py-3 text-center text-xs sm:text-sm font-medium text-charcoalSoft peer-checked:border-emeraldDeep peer-checked:bg-emeraldDeep peer-checked:text-goldLight transition-all">
+                                            Joyfully Accepts
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="attendance" value="decline" class="peer sr-only">
+                                        <div class="rounded-xl border border-goldAntique/40 bg-champagne/50 px-4 py-3 text-center text-xs sm:text-sm font-medium text-charcoalSoft peer-checked:border-emeraldDeep peer-checked:bg-emeraldDeep peer-checked:text-goldLight transition-all">
+                                            Regretfully Declines
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Number of Guests -->
+                            <div id="guest-count-wrapper">
+                                <label for="guest-count" class="block text-xs uppercase tracking-wider text-emeraldDeep font-semibold mb-2">
+                                    Number of Guests Attending
+                                </label>
+                                <select id="guest-count"
+                                    class="w-full rounded-xl border border-goldAntique/40 bg-champagne/60 px-4 py-3 text-sm text-charcoalSoft focus:border-emeraldDeep focus:outline-none focus:ring-2 focus:ring-goldAntique/30 transition">
+                                    <option value="1">1 Guest</option>
+                                    <option value="2" selected>2 Guests</option>
+                                    <option value="3">3 Guests (Family)</option>
+                                    <option value="4">4 Guests (Family)</option>
+                                    <option value="5">5+ Guests (Family)</option>
+                                </select>
+                            </div>
+
+                            <!-- Blessing / Note -->
+                            <div>
+                                <label for="guest-wish" class="block text-xs uppercase tracking-wider text-emeraldDeep font-semibold mb-2">
+                                    Blessing or Note for Ayesha &amp; Suboor
+                                </label>
+                                <textarea id="guest-wish" rows="3" placeholder="Write a warm prayer, dua, or celebratory message for the couple..."
+                                    class="w-full rounded-xl border border-goldAntique/40 bg-champagne/60 px-4 py-3 text-sm text-charcoalSoft placeholder:text-charcoalSoft/40 focus:border-emeraldDeep focus:outline-none focus:ring-2 focus:ring-goldAntique/30 transition"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full rounded-xl bg-emeraldDeep px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-goldLight shadow-md hover:bg-emeraldRich active:scale-[0.99] transition-all">
+                                Send RSVP &amp; Blessing
+                            </button>
+
+                            <!-- Inline confirmation banner -->
+                            <div id="rsvp-toast" class="hidden rounded-xl border border-emeraldDeep/20 bg-emeraldDeep/10 p-3.5 text-center text-xs font-medium text-emeraldDeep"></div>
+                        </form>
+                    </div>
+
+                    <!-- Right Column: Blessings & Wishes Wall -->
+                    <div id="wishes" class="lg:col-span-6">
+                        <div class="mb-6 flex items-end justify-between">
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.28em] text-goldMuted font-semibold mb-2">Guestbook</p>
+                                <h3 class="font-serif text-3xl sm:text-4xl text-emeraldDeep font-medium">
+                                    Prayers &amp; Warm Wishes
+                                </h3>
+                            </div>
+                            <span id="wishes-count-badge" class="rounded-full bg-goldAntique/20 px-3 py-1 text-xs font-semibold text-emeraldDeep">
+                                3 Notes
+                            </span>
+                        </div>
+
+                        <div id="wishes-list" class="space-y-4 max-h-[540px] overflow-y-auto pr-1">
+                            <!-- Wishes populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FOOTER -->
+        <footer class="velvet-texture text-champagne py-16 px-4 text-center border-t border-goldAntique/30">
+            <div class="mx-auto max-w-md">
+                <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-goldAntique/50 bg-emeraldDeep">
+                    <span class="font-serif text-2xl tracking-widest gold-gradient-text font-semibold">A&amp;S</span>
+                </div>
+                <p class="font-serif text-2xl tracking-[0.25em] text-champagne mb-2">19.12.26</p>
+                <p class="font-serif italic text-base text-goldLight/85 mb-6">
+                    Forever begins with your blessings
+                </p>
+                <div class="h-[1px] w-24 mx-auto bg-goldAntique/30 mb-6"></div>
+                <p class="text-[11px] uppercase tracking-[0.25em] text-champagne/50">
+                    Ayesha &amp; Suboor &bull; Wedding Invitation
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE LOGIC: VIP Gate, Countdown, ICS Calendar & RSVP Wall      -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const VALID_CODE = '2630';
+            const SESSION_KEY = 'ayesha_suboor_vip_unlocked';
+            const WISHES_STORAGE_KEY = 'ayesha_suboor_wishes_v1';
+
+            // Elements
+            const vipGate = document.getElementById('vip-gate');
+            const gateCard = document.getElementById('gate-card');
+            const accessForm = document.getElementById('access-form');
+            const pinInputs = Array.from(document.querySelectorAll('.pin-box'));
+            const gateFeedback = document.getElementById('gate-feedback');
+            const mainInvitation = document.getElementById('main-invitation');
+
+            // -----------------------------------------------------------------
+            // 1. VIP ACCESS GATE LOGIC
+            // -----------------------------------------------------------------
+            function unlockInvitation(instant = false) {
+                if (instant) {
+                    vipGate.style.display = 'none';
+                    document.body.classList.remove('locked');
+                    mainInvitation.classList.remove('opacity-0');
+                    return;
+                }
+
+                gateFeedback.textContent = 'Access Granted — Welcome to our celebration';
+                gateFeedback.className = 'min-h-[22px] text-xs font-medium tracking-wide text-goldLight';
+                pinInputs.forEach(input => {
+                    input.classList.add('border-goldLight', 'bg-emeraldRich');
+                });
+
+                setTimeout(() => {
+                    vipGate.classList.add('unlocked');
+                    document.body.classList.remove('locked');
+                    mainInvitation.classList.remove('opacity-0');
+                    try {
+                        sessionStorage.setItem(SESSION_KEY, 'true');
+                    } catch (e) { /* ignore storage errors */ }
+                }, 450);
+            }
+
+            // Check if already unlocked in current browser session
+            try {
+                if (sessionStorage.getItem(SESSION_KEY) === 'true') {
+                    unlockInvitation(true);
+                } else {
+                    pinInputs[0].focus();
+                }
+            } catch (e) {
+                pinInputs[0].focus();
+            }
+
+            // Handle auto-advance, backspace, and paste across the 4 PIN inputs
+            pinInputs.forEach((input, idx) => {
+                input.addEventListener('input', (e) => {
+                    const val = e.target.value.replace(/\D/g, '');
+                    e.target.value = val.slice(-1);
+                    gateFeedback.textContent = '';
+
+                    if (e.target.value && idx < pinInputs.length - 1) {
+                        pinInputs[idx + 1].focus();
+                    }
+
+                    // Auto-verify once all 4 digits are entered
+                    const currentCode = pinInputs.map(i => i.value).join('');
+                    if (currentCode.length === 4) {
+                        verifyCode(currentCode);
+                    }
+                });
+
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+                        pinInputs[idx - 1].focus();
+                    }
+                });
+
+                input.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const pasted = (e.clipboardData || window.clipboardData)
+                        .getData('text')
+                        .replace(/\D/g, '')
+                        .slice(0, 4);
+                    if (!pasted) return;
+                    pasted.split('').forEach((char, i) => {
+                        if (pinInputs[i]) pinInputs[i].value = char;
+                    });
+                    const nextIndex = Math.min(pasted.length, pinInputs.length - 1);
+                    pinInputs[nextIndex].focus();
+                    if (pasted.length === 4) {
+                        verifyCode(pasted);
+                    }
+                });
+            });
+
+            function verifyCode(code) {
+                if (code === VALID_CODE) {
+                    unlockInvitation(false);
+                } else {
+                    // Shake animation & clear feedback
+                    gateCard.classList.remove('animate-shake');
+                    void gateCard.offsetWidth; // trigger reflow
+                    gateCard.classList.add('animate-shake');
+
+                    gateFeedback.textContent = 'Incorrect access code. Please check your invitation card and try again.';
+                    gateFeedback.className = 'min-h-[22px] text-xs font-medium tracking-wide text-rose-300';
+
+                    pinInputs.forEach(input => {
+                        input.value = '';
+                        input.classList.add('border-rose-400/70');
+                        setTimeout(() => input.classList.remove('border-rose-400/70'), 900);
+                    });
+                    pinInputs[0].focus();
+                }
+            }
+
+            accessForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const enteredCode = pinInputs.map(i => i.value).join('');
+                verifyCode(enteredCode);
+            });
+
+            // -----------------------------------------------------------------
+            // 2. LIVE COUNTDOWN TO DECEMBER 19, 2026
+            // -----------------------------------------------------------------
+            const weddingDate = new Date('2026-12-19T12:30:00').getTime();
+            const elDays = document.getElementById('cd-days');
+            const elHours = document.getElementById('cd-hours');
+            const elMinutes = document.getElementById('cd-minutes');
+            const elSeconds = document.getElementById('cd-seconds');
+
+            function updateCountdown() {
+                const now = Date.now();
+                const diff = weddingDate - now;
+
+                if (diff <= 0) {
+                    elDays.textContent = '00';
+                    elHours.textContent = '00';
+                    elMinutes.textContent = '00';
+                    elSeconds.textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                elDays.textContent = String(days).padStart(2, '0');
+                elHours.textContent = String(hours).padStart(2, '0');
+                elMinutes.textContent = String(minutes).padStart(2, '0');
+                elSeconds.textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // -----------------------------------------------------------------
+            // 3. DOWNLOAD .ICS CALENDAR INVITATION
+            // -----------------------------------------------------------------
+            document.getElementById('download-ics-btn').addEventListener('click', () => {
+                const icsContent = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//Ayesha & Suboor Wedding//EN',
+                    'CALSCALE:GREGORIAN',
+                    'BEGIN:VEVENT',
+                    'DTSTART:20261219T123000',
+                    'DTEND:20261219T230000',
+                    'SUMMARY:Ayesha & Suboor Wedding Celebration',
+                    'DESCRIPTION:Together with their families, Ayesha & Suboor invite you to celebrate their Nikah (12:30 PM) and Wedding Banquet (7:30 PM).',
+                    'LOCATION:The Royal Pavilion & Grand Heritage Estate',
+                    'STATUS:CONFIRMED',
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ].join('\r\n');
+
+                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', 'Ayesha_and_Suboor_Wedding_19_12_26.ics');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            });
+
+            // -----------------------------------------------------------------
+            // 4. INTERACTIVE RSVP & BLESSINGS WALL (with localStorage)
+            // -----------------------------------------------------------------
+            const defaultWishes = [
+                {
+                    name: 'Tariq & Nadia Siddiqui',
+                    status: 'accept',
+                    guests: 2,
+                    message: 'May Allah bless your union with endless love, tranquility, and barakah. Counting down the days to celebrate with you both!',
+                    date: 'Dec 2026'
+                },
+                {
+                    name: 'Dr. Farhan & Sarah Ahmed',
+                    status: 'accept',
+                    guests: 4,
+                    message: 'Mashallah! Wishing Ayesha and Suboor a lifetime of laughter, mutual respect, and cherished memories together.',
+                    date: 'Dec 2026'
+                },
+                {
+                    name: 'Zara & Omar Mirza',
+                    status: 'accept',
+                    guests: 2,
+                    message: 'So thrilled for the two of you! 19.12.26 is marked in gold on our calendar. Sending warmest prayers.',
+                    date: 'Dec 2026'
+                }
+            ];
+
+            function loadWishes() {
+                try {
+                    const saved = localStorage.getItem(WISHES_STORAGE_KEY);
+                    return saved ? JSON.parse(saved) : defaultWishes;
+                } catch (e) {
+                    return defaultWishes;
+                }
+            }
+
+            function saveWishes(wishes) {
+                try {
+                    localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(wishes));
+                } catch (e) { /* ignore storage errors */ }
+            }
+
+            const wishesListEl = document.getElementById('wishes-list');
+            const wishesBadgeEl = document.getElementById('wishes-count-badge');
+
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            function renderWishes() {
+                const wishes = loadWishes();
+                wishesBadgeEl.textContent = `${wishes.length} ${wishes.length === 1 ? 'Note' : 'Notes'}`;
+
+                wishesListEl.innerHTML = wishes.map(item => `
+                    <article class="rounded-2xl border border-goldAntique/30 bg-white/85 p-5 sm:p-6 shadow-sm transition-all hover:border-goldAntique/60">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <h4 class="font-serif text-xl font-semibold text-emeraldDeep">${escapeHTML(item.name)}</h4>
+                            <span class="rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                                item.status === 'accept'
+                                    ? 'bg-emeraldDeep/10 text-emeraldDeep'
+                                    : 'bg-goldAntique/20 text-goldMuted'
+                            }">
+                                ${item.status === 'accept' ? `Attending (${item.guests})` : 'Sending Love'}
+                            </span>
+                        </div>
+                        <p class="text-sm text-charcoalSoft/85 leading-relaxed italic">
+                            &ldquo;${escapeHTML(item.message)}&rdquo;
+                        </p>
+                    </article>
+                `).join('');
+            }
+
+            renderWishes();
+
+            // Toggle guest count selector visibility based on attendance choice
+            const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+            const guestCountWrapper = document.getElementById('guest-count-wrapper');
+
+            attendanceRadios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    guestCountWrapper.style.display = e.target.value === 'accept' ? 'block' : 'none';
+                });
+            });
+
+            // Handle RSVP Form Submission
+            const rsvpForm = document.getElementById('rsvp-form');
+            const rsvpToast = document.getElementById('rsvp-toast');
+
+            rsvpForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nameInput = document.getElementById('guest-name');
+                const wishInput = document.getElementById('guest-wish');
+                const guestCount = document.getElementById('guest-count').value;
+                const attendance = document.querySelector('input[name="attendance"]:checked').value;
+
+                const name = nameInput.value.trim();
+                const message = wishInput.value.trim() || (
+                    attendance === 'accept'
+                        ? 'Warmest congratulations to Ayesha & Suboor! Looking forward to celebrating your special day.'
+                        : 'Wishing Ayesha & Suboor a lifetime of happiness and blessings!'
+                );
+
+                if (!name) return;
+
+                const wishes = loadWishes();
+                wishes.unshift({
+                    name,
+                    status: attendance,
+                    guests: Number(guestCount),
+                    message,
+                    date: 'Just now'
+                });
+
+                saveWishes(wishes);
+                renderWishes();
+
+                // Show confirmation feedback
+                rsvpToast.textContent = attendance === 'accept'
+                    ? `Thank you, ${name}! Your RSVP for ${guestCount} guest(s) and blessing have been recorded.`
+                    : `Thank you, ${name}! Your warm wishes have been shared with Ayesha & Suboor.`;
+                rsvpToast.classList.remove('hidden');
+
+                rsvpForm.reset();
+                guestCountWrapper.style.display = 'block';
+
+                setTimeout(() => {
+                    rsvpToast.classList.add('hidden');
+                }, 6000);
+            });
+
+            // -----------------------------------------------------------------
+            // 5. THIRD-PARTY HOSTING BADGE CLEANUP (e.g., Netlify Drop Badge)
+            // -----------------------------------------------------------------
+            function removeInjectedBadges() {
+                // Remove standard matching selectors
+                const selectors = [
+                    'a[href*="netlify.com"]',
+                    'div[class*="netlify" i]',
+                    'div[id*="netlify" i]',
+                    'iframe[src*="netlify"]',
+                    '[data-netlify-badge]'
+                ];
+                document.querySelectorAll(selectors.join(',')).forEach(el => el.remove());
+
+                // Inspect late-injected fixed elements or shadow DOM hosts outside our main wrappers
+                document.querySelectorAll('body > *').forEach(el => {
+                    if (el.id === 'vip-gate' || el.id === 'main-invitation' || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') {
+                        return;
+                    }
+                    const text = (el.textContent || '').toLowerCase();
+                    const shadowText = el.shadowRoot ? (el.shadowRoot.textContent || '').toLowerCase() : '';
+                    if (text.includes('netlify') || shadowText.includes('netlify')) {
+                        el.remove();
+                    }
+                });
+            }
+
+            removeInjectedBadges();
+            const badgeObserver = new MutationObserver(() => removeInjectedBadges());
+            badgeObserver.observe(document.body, { childList: true, subtree: true });
+        });
+    </script>
+</body>
+</html>
